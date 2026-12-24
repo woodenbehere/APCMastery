@@ -5,7 +5,7 @@ function vSettings() {
     <p class="small muted">To pause the plan, move the start date forward by the number of days you missed. Completed days keep their calendar dates.</p><div class="row"><button class="pri" id="ssave">Save</button></div></div>
     <div class="card"><h3 style="margin-top:0">Install as an app</h3><ul class="small"><li><b>iPhone/iPad (Safari)</b>: Share → Add to Home Screen.</li><li><b>Android (Chrome)</b>: ⋮ menu → Install app.</li><li><b>Desktop (Chrome/Edge)</b>: the install icon in the address bar.</li></ul><p class="small muted">After the first load, the app works offline: simulators, calendar, articles and flashcards.</p></div>
     <div class="card"><h3 style="margin-top:0">Reset</h3><button id="srst" class="sm">Erase all progress</button></div>
-    <div class="card small muted"><b>About.</b> APC Mastery is a self-study companion for advanced process control engineers. The simulators use textbook benchmark models: Wood &amp; Berry (1973) and the Shell heavy-oil fractionator (Prett &amp; Morari, 1987). Their dynamics are simplified, so treat them as training aids, not design tools. Version 1.0.</div>${footer()}`;
+    <div class="card small muted"><b>About.</b> APC Mastery is a self-study companion for advanced process control engineers. The simulators use textbook benchmark models: Wood &amp; Berry (1973) and the Shell heavy-oil fractionator (Prett &amp; Morari, 1987). Their dynamics are simplified, so treat them as training aids, not design tools. Version @@VERSION@@.</div>${footer()}`;
   $('#ssave').onclick = () => {
     Object.assign(S.settings, {
       name: $('#sn').value || 'Engineer',
@@ -30,5 +30,5 @@ function vSettings() {
 }
 
 function footer() {
-  return `<footer class="foot">APC Mastery · <b>Parden Web Apps</b><br><a href="mailto:jdparden@gmail.com">✉️ jdparden@gmail.com</a> · <a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">💙 Donate via Venmo @James-Parden</a></footer>`;
+  return `<footer class="foot">APC Mastery v@@VERSION@@ · <b>Parden Web Apps</b><br><a href="mailto:jdparden@gmail.com">✉️ jdparden@gmail.com</a> · <a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">💙 Donate via Venmo @James-Parden</a></footer>`;
 }

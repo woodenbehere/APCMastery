@@ -1,5 +1,5 @@
 /* APC Mastery service worker — offline-first app shell */
-const VERSION = "apcmastery-v1";
+const VERSION = "apcmastery-v2";
 const CACHE = VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });

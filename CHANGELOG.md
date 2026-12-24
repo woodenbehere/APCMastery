@@ -1,5 +1,10 @@
 # Changelog
 
+## v2 — version in the footer
+
+- The footer and the About text now show the version, taken from `VERSION` in sw.js.
+- The new service-worker cache name makes phones fetch the new single-file page.
+
 ## v1 — restructured for VS Code (no change to the app)
 
 - The five script files and the stylesheet became 55 numbered feature files and 8 style files under `src/`. `index.html` is now built from them, with the CSS and script inlined.
