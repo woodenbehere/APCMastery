@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build index.html",
+      "type": "shell",
+      "command": "node tools/build.mjs",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build index.html (unminified, for debugging)",
+      "type": "shell",
+      "command": "node tools/build.mjs --dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint",
+      "type": "shell",
+      "command": "npx eslint src/js",
+      "problemMatcher": [
+        "$eslint-stylish"
+      ]
+    },
+    {
+      "label": "Update the code map",
+      "type": "shell",
+      "command": "node tools/codemap.mjs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Serve locally (http://localhost:8765)",
+      "type": "shell",
+      "command": "python3 -m http.server 8765",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

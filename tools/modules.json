@@ -1,0 +1,56 @@
+[
+  {
+    "name": "sim",
+    "desc": "Simulation engines: PID, tuning rules, ARC scenarios, system ID, MPC, LP (exported as window.SIM)",
+    "folders": [
+      "sim"
+    ],
+    "head": "(function (root) {\n  'use strict';\n",
+    "tail": "})(typeof window !== 'undefined' ? window : globalThis);\n"
+  },
+  {
+    "name": "data",
+    "desc": "Curriculum and library data (exported as window.APCDATA)",
+    "folders": [
+      "data"
+    ],
+    "head": "(function (root) {\n  'use strict';\n",
+    "tail": "})(typeof window !== 'undefined' ? window : globalThis);\n"
+  },
+  {
+    "name": "kb",
+    "desc": "Knowledge base: topic guides and their SVG diagrams (exported as window.APCART)",
+    "folders": [
+      "kb"
+    ],
+    "head": "(function (root) {\n  'use strict';\n",
+    "tail": "})(typeof window !== 'undefined' ? window : globalThis);\n"
+  },
+  {
+    "name": "charts",
+    "desc": "A tiny canvas chart library (exported as window.CH)",
+    "folders": [
+      "charts"
+    ],
+    "head": "(function (root) {\n  'use strict';\n",
+    "tail": "})(window);\n"
+  },
+  {
+    "name": "app",
+    "desc": "The app: saved data, calendar, screens, labs, tools and start-up",
+    "folders": [
+      "core",
+      "home",
+      "plan",
+      "learn",
+      "labs",
+      "toolbox",
+      "library",
+      "progress",
+      "settings",
+      "start"
+    ],
+    "head": "(function () {\n  'use strict';\n",
+    "tail": "})();\n"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "sim": "module sim: the simulation engines (PID, tuning rules, ARC scenarios, system ID, MPC, LP), exported as window.SIM",
+  "data": "module data: the 52-week curriculum, the resource library, flashcards, tips and achievements, exported as window.APCDATA",
+  "kb": "module kb: the knowledge-base topic guides and their SVG diagrams, exported as window.APCART",
+  "charts": "module charts: the canvas chart library (line, Nyquist, radar, bars, roadmap, ring), exported as window.CH",
+  "core": "module app: shared helpers, dates, saved progress, program logic, achievements and the router",
+  "home": "module app: the Home screen",
+  "plan": "module app: the study calendar, .ics export and week plan",
+  "learn": "module app: curriculum roadmap, topic guides and flashcards",
+  "labs": "module app: the simulator screens (Loop Tuning, ARC, System ID, MPC, LP)",
+  "toolbox": "module app: the Tools tab (tuning calculator, step fitter, RGA, benefits, converters)",
+  "library": "module app: the resource library screen",
+  "progress": "module app: skills radar, hours, journal, achievements, backup",
+  "settings": "module app: settings and the footer",
+  "start": "module app: start-up"
+}

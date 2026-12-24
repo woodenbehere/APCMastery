@@ -1,0 +1,15 @@
+{
+  "editor.minimap.showRegionSectionHeaders": true,
+  "editor.minimap.showMarkSectionHeaders": true,
+  "editor.minimap.sectionHeaderFontSize": 10,
+  "editor.foldingStrategy": "auto",
+  "editor.rulers": [120],
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave": true },
+  "[css]": { "editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave": true },
+  "files.readonlyInclude": { "index.html": true, "compendium/index.html": true, "CODEMAP.md": true },
+  "search.exclude": { "index.html": true, "dist": true, "compendium/index.html": true, "tools/*.json": true },
+  "files.associations": { "*.template.html": "html" },
+  "eslint.useFlatConfig": true,
+  "js/ts.implicitProjectConfig.checkJs": false,
+  "markdown.preview.breaks": false
+}
