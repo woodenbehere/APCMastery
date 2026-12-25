@@ -47,6 +47,11 @@ for (const width of [344, 390, 884])
     const tag = `${width}-${scheme}`;
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
     await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    /* the app's light theme is chosen in Settings, not by the phone: start the light runs with it chosen */
+    if (scheme === 'light')
+      await ctx.addInitScript(() => {
+        if (!localStorage.getItem('apc-mastery.v1')) localStorage.setItem('apc-mastery.v1', JSON.stringify({ settings: { theme: 'light' } }));
+      });
     const pg = await ctx.newPage();
     pg.on('pageerror', e => problems.push(`${tag}: ${e.message}`));
     pg.on('console', m => {
@@ -189,6 +194,32 @@ for (const width of [344, 390, 884])
     await shot('13-progress', true);
     await go('#/settings');
     await shot('14-settings', true);
+
+    /* a well-used app: five weeks in, with sample (made-up, generic) history, for the compendium's screenshots */
+    await step('sample history', async () => {
+      await pg.evaluate(theme => {
+        const pad = n => String(n).padStart(2, '0');
+        const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return key(d); };
+        const o = { settings: { name: 'JD', start: day(-36), minutes: 45, time: '06:00', theme }, done: {}, mins: {}, notes: {}, checks: {}, weekDone: {} };
+        for (let i = -36; i <= -1; i++) if ((i + 36) % 7 !== 6 && i !== -20 && i !== -11) { o.done[day(i)] = true; o.mins[day(i)] = 40 + ((i * 7) % 25); }
+        o.notes[day(-2)] = 'Cascade lab: inner loop at least 3x faster than outer made the fuel-pressure upset nearly invisible.';
+        o.skills = { dyn: 4, inst: 3, pid: 4, arc: 3, cpm: 3, sid: 3, mpc: 4, inf: 2, opt: 2, proc: 4, plat: 3, proj: 3 };
+        o.target = { dyn: 5, inst: 4, pid: 5, arc: 5, cpm: 4, sid: 5, mpc: 5, inf: 4, opt: 4, proc: 5, plat: 4, proj: 5 };
+        o.journal = [{ d: day(-9), t: 'Lambda tuning on the exchanger loop: Ms 1.2 and no overshoot. Much calmer than the old settings.' }, { d: day(-3), t: 'Wrote up the cascade review for the furnace. Two inner loops were running slower than their outer loops.' }];
+        o.cardReviews = 64; o.stats = { loopRuns: 14, arc: { cascade: 1, ff: 1, smith: 1 }, mpcSteps: 120, bestFit: 86, lp: 3, robust: true };
+        localStorage.setItem('apc-mastery.v1', JSON.stringify(o));
+      }, scheme);
+      await pg.evaluate(() => (location.hash = '#/home'));
+      await pg.reload();
+      await pg.waitForTimeout(3600); // let the achievement toast for the sample history fade
+      if (!(await text('main')).includes('Week 6')) throw new Error('sample history: home is not in week 6');
+    });
+    await shot('15-home-used', true);
+    await go('#/progress');
+    await shot('16-progress-used', true);
+    await go('#/plan');
+    await shot('17-calendar-used', true);
     await ctx.close();
     n++;
   }

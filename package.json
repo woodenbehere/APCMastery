@@ -1,7 +1,7 @@
 {
   "name": "apc-mastery",
   "private": true,
-  "description": "APC Mastery — source and tools. The app itself is the built index.html.",
+  "description": "APC Mastery \u2014 source and tools. The app itself is the built index.html.",
   "scripts": {
     "build": "node tools/build.mjs",
     "build:dev": "node tools/build.mjs --dev",
@@ -10,13 +10,15 @@
     "lint": "eslint src/js",
     "format": "prettier --write \"src/js/**/*.js\" \"src/css/*.css\"",
     "version": "node tools/version.mjs",
-    "smoke": "node tools/smoke.mjs"
+    "smoke": "node tools/smoke.mjs",
+    "compendium": "node tools/compendium.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
     "eslint": "10.1.0",
     "prettier": "3.8.1",
     "playwright-core": "^1.50.0",
-    "acorn": "^8.14.0"
+    "acorn": "^8.14.0",
+    "marked": "^18.0.0"
   }
 }

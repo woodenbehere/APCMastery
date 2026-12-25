@@ -1,0 +1,32 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright-core@1 esbuild@0.28.2 eslint@10.1.0 acorn@8 marked@18
+      - name: index.html is built from src/
+        run: node tools/build.mjs --check
+      - name: The code compendium is up to date, and no explanation is out of date with its code
+        run: node tools/compendium.mjs --check
+      - name: Lint (undefined names, module boundaries, duplicate keys and the like)
+        run: npx eslint src/js
+      - name: Open the app at three widths, light and dark; walk through every tab and simulator
+        run: node tools/smoke.mjs --out=smoke-out
+      - name: Run every live example in the code compendium
+        run: node tools/try-check.js
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screens
+          path: smoke-out
+          retention-days: 14

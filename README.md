@@ -9,6 +9,8 @@ A study app for advanced process control (APC) engineers. It has:
 
 It is a PWA, served by GitHub Pages at **https://woodenbehere.github.io/APCMastery/**, and it works offline.
 
+The **Code Compendium**, which explains every line of the code with live examples of the control maths, is at **https://woodenbehere.github.io/APCMastery/compendium/** and installs as its own app.
+
 Parden Web Apps · jdparden@gmail.com · Venmo @James-Parden
 
 ## How the code is laid out
@@ -40,6 +42,8 @@ Files run in order of their four-digit number. The five modules each keep a **pr
 | `npx eslint src/js` | lint: undefined names, names used across module boundaries |
 | `node tools/smoke.mjs` | headless Chrome at 344/390/884 px, light and dark; walks every tab and simulator; screenshots in `smoke-out/` |
 | `node tools/version.mjs` | bump `VERSION` in sw.js and rebuild |
+| `node tools/compendium.mjs` | rebuild the Code Compendium (`--status`, `--accept=…`, `--check`) |
+| `node tools/try-check.js` | run every live example in the compendium |
 
 You need Node 18+ and `npm i --no-save esbuild eslint prettier acorn playwright-core`, plus Chrome for the smoke test.
 

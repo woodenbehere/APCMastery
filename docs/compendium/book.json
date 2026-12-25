@@ -1,0 +1,26 @@
+{
+ "parts": [
+  {"id": "start", "title": "Start here", "icon": "📖", "blurb": "What the app does, how the code is laid out in five modules, how it's built, and how to read this book.",
+   "items": [{"chapter": "welcome"}, {"chapter": "the-app"}, {"chapter": "code-layout"}, {"chapter": "build-and-tools"}, {"chapter": "javascript-primer"}, {"folder": "project"}]},
+  {"id": "foundations", "title": "Foundations", "icon": "🧱", "blurb": "Saved progress, dates, the router that picks a screen, and the chart library every trend is drawn with.",
+   "items": [{"chapter": "saved-progress"}, {"chapter": "screens-and-routes"}, {"chapter": "charts"}, {"folder": "core"}, {"folder": "charts"}, {"folder": "start"}]},
+  {"id": "calendar", "title": "The curriculum calendar", "icon": "📅", "blurb": "The 52-week program, the seven-day rhythm, how a date becomes a day's tasks, streaks, progress and the .ics export.",
+   "items": [{"chapter": "curriculum-calendar"}, {"chapter": "streaks-and-progress"}, {"folder": "data"}, {"folder": "home"}, {"folder": "plan"}]},
+  {"id": "simulation", "title": "How the simulators compute", "icon": "⚙️", "blurb": "The building blocks every simulator shares: discrete lags and deadtimes, and the PID controller.",
+   "items": [{"chapter": "process-blocks"}, {"chapter": "pid-controller"}, {"folder": "sim"}]},
+  {"id": "pid", "title": "Loop Tuning (PID)", "icon": "🎛️", "blurb": "The Loop Tuning Studio: process presets, ten tuning rules, closed-loop metrics, and the Nyquist robustness check.",
+   "items": [{"chapter": "loop-tuning"}, {"chapter": "tuning-rules"}, {"chapter": "robustness"}]},
+  {"id": "arc", "title": "Advanced regulatory control", "icon": "🧩", "blurb": "ARC Studio: cascade, feedforward, Smith predictor, override with anti-windup, ratio and split range.",
+   "items": [{"chapter": "arc-studio"}]},
+  {"id": "mpc", "title": "Identification, MPC and the LP", "icon": "🧠", "blurb": "System identification, the DMC-style MPC on Wood–Berry and the Shell fractionator, and the steady-state LP.",
+   "items": [{"chapter": "system-id"}, {"chapter": "mpc-controller"}, {"chapter": "mpc-studio"}, {"chapter": "lp-optimizer"}, {"folder": "labs"}]},
+  {"id": "around", "title": "Around the app", "icon": "🧰", "blurb": "The knowledge base and flashcards, the engineering tools, the library, progress, settings.",
+   "items": [{"chapter": "knowledge-and-flashcards"}, {"chapter": "engineering-tools"}, {"folder": "kb"}, {"folder": "learn"}, {"folder": "toolbox"}, {"folder": "library"}, {"folder": "progress"}, {"folder": "settings"}]},
+  {"id": "look", "title": "The look", "icon": "🎨", "blurb": "The control-room colours, the light theme, the layout on phones and wide screens, and every stylesheet.",
+   "items": [{"chapter": "styles"}, {"folder": "css"}]}
+ ],
+ "appendix": [
+  {"route": "examples", "title": "Live examples", "icon": "🧪"}, {"route": "issues", "title": "Optimizations & corrections", "icon": "🛠️"},
+  {"route": "index", "title": "Index of every function", "icon": "🔤"}, {"route": "gallery", "title": "Screenshot gallery", "icon": "🖼️"},
+  {"route": "status", "title": "What's explained so far", "icon": "✅"}]
+}

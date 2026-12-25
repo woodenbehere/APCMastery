@@ -1,5 +1,16 @@
 # Changelog
 
+## v3 — the Code Compendium
+
+- **The Code Compendium** at `compendium/`, with the CC seal on its icon:
+  - 21 chapters, including the curriculum calendar and each simulator (Loop Tuning, ARC, System ID, MPC, the LP)
+  - an explanation of every file (100 % of lines)
+  - 16 live examples of the control maths: lags, a PID loop, stiction, the tuning rules with robustness, Nyquist, cascade, feedforward, override windup, ARX against output-error, the dynamic matrix, DMC on Wood–Berry, the LP and the RGA
+  - screenshots, and a review list of 20 problems found (not yet fixed)
+- `sw.js` leaves `compendium/` to the compendium's own service worker.
+- The smoke test runs the light theme in its light runs and adds a sample-history run for screenshots.
+- Compendium tools adapted: classes load in live examples, and `SIM.…` and chart functions are indexed by their dotted names.
+
 ## v2 — version in the footer
 
 - The footer and the About text now show the version, taken from `VERSION` in sw.js.

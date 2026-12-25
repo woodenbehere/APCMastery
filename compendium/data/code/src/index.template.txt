@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>APC Mastery</title>
+<meta name="claude:search" content="A study app for advanced process control engineers with a 52-week curriculum calendar, topic guides with diagrams, flashcards and a resource library. It includes live simulators for PID loop tuning, cascade and feedforward control, system identification, model predictive control and a linear-programming optimizer. Dark control-room styling with trend charts.">
+<meta name="description" content="A 52-week curriculum, study calendar, knowledge base and live PID/ARC/MPC simulators for advanced process control engineers.">
+<meta name="theme-color" content="#0b1120">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="APC Mastery">
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <div><h1>APC Mastery</h1><div class="sub">52-week APC program</div></div>
+  <span class="sp"></span>
+  <button class="iconbtn" id="prog" title="Progress">📊</button>
+  <button class="iconbtn" id="gear" title="Settings">⚙️</button>
+</header>
+<nav class="bottom">
+  <a href="#/home" data-r="home"><span class="i">🏠</span>Home</a>
+  <a href="#/plan" data-r="plan"><span class="i">📅</span>Plan</a>
+  <a href="#/learn" data-r="learn"><span class="i">📘</span>Learn</a>
+  <a href="#/lab" data-r="lab"><span class="i">🧪</span>Labs</a>
+  <a href="#/tools" data-r="tools"><span class="i">🧰</span>Tools</a>
+  <a href="#/library" data-r="library"><span class="i">📚</span>Library</a>
+</nav>
+<main id="view"></main>
+<script>
+/*@@JS@@*/</script>
+</body>
+</html>
