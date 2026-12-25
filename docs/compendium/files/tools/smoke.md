@@ -9,10 +9,7 @@ summary: Opens the built app in headless Chrome at three widths in dark and ligh
 **A tiny web server** for the repository, so the page, manifest and service worker load as they do on GitHub Pages.
 
 @@ "const want = 'v' + version();"
-The footer must show the version from sw.js.
-
-@@ "if (scheme === 'light')"
-**Light runs** start with the app's light theme chosen. The app's theme is a setting, not the phone's light/dark mode, so the test sets it.
+The footer must show the version from sw.js. Each run's browser is given a light or dark colour scheme; new users get the app's **Follow the phone** theme, so that alone chooses the app's light or dark look, and the light runs test the System theme as well.
 
 @@ "const step = async (what, fn) => {"
 Helpers: `step` records a failure without stopping the run, `shot` takes a screenshot and `tap` clicks through the app's own code.

@@ -25,7 +25,7 @@ All progress is one JavaScript object, `S` ([[0510-saved-state.js]]), saved as J
 
 **Saving** writes the whole object after every change ([[save]]) and checks achievements at the same time.
 
-**Backup**: Progress → Export writes `S` as a file. Import replaces `S` with a file's contents (with defaults filled in). Import doesn't ask first (see the review list).
+**Backup**: Progress → Export writes `S` as a file. Import asks first (showing what the backup holds), then replaces `S` with the file's contents, with defaults filled in and [[migrate]] run for backups from older versions.
 
 **Things to know:**
 - Flashcard progress is keyed by the card's position in the deck (`c0`, `c1`…), so cards must only ever be added at the end of [[CARDS]].

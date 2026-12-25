@@ -56,7 +56,7 @@ const iae = R => R.T.reduce((s, v) => s + Math.abs(v - 150), 0);
 table([['feedback only', iae(r.fb).toFixed(0)], ['+ static FF', iae(r.static).toFixed(0)], ['+ dynamic FF', iae(r.dynamic).toFixed(1)]], ['Structure', 'IAE']);
 ```
 
-**Ratio control** is feedforward in its simplest form: the controlled flow's setpoint is `R × wild flow`, so the blend ratio holds while the wild flow moves.
+**Ratio control** is feedforward in its simplest form: the controlled flow's setpoint is `R × wild flow`, so the blend ratio holds while the wild flow moves. The ratio-error chart is in % of the target ratio, `(C/W − R)/R`.
 
 ## Smith predictor
 
@@ -86,4 +86,4 @@ table(['naive', 'clamp', 'ext'].map(k => [k, Math.max(...r[k].P).toFixed(1)]), [
 
 ## Split range
 
-One pressure controller drives a vent valve (output below 50 %) and an inert-gas valve (above 50 %). A **gap** at the split is a dead zone where the output moves and nothing happens, so the pressure drifts until the integral has crossed it. In this scenario the gap gives a somewhat larger deviation and slower recovery. It doesn't produce the sustained cycling the scenario's text promises (see the review list); a cycle needs a small persistent load sitting inside the dead zone.
+One pressure controller drives a vent valve (output below 50 %) and an inert-gas valve (above 50 %). A **gap** at the split is a dead zone where the output moves and nothing happens, so the pressure drifts until the integral has crossed it. In this scenario the gap gives a somewhat larger deviation and slower recovery, which is what the scenario's text says. On its own a dead zone doesn't make a PI loop on an integrating process cycle; add valve stiction or backlash and it hunts around the split.

@@ -68,7 +68,7 @@ art(
   'Control valves, stiction & characterisation',
   'inst',
   `
-<p>The valve is the most common reason a loop performs badly. Desborough &amp; Miller found that about 30 % of loops oscillate, and valves are a leading cause.</p>${D.stiction}
+<p>The valve is the most common reason a loop performs badly. Plant audits in the 1990s (Ender 1993, Bialkowski 1993) found that about 30 % of loops oscillate, with valve problems a leading cause. Desborough &amp; Miller's 2002 study of 26,000 controllers found only about a third performing acceptably.</p>${D.stiction}
 <ul><li><b>Deadband/backlash</b>: the output must reverse by some amount before the valve moves.</li><li><b>Stiction</b>: static friction makes the valve stick, then slip-jump. In the Choudhury model, S is the deadband plus stickband and J is the slip jump.</li><li><b>Resolution</b>: the smallest move the positioner can make.</li><li><b>Installed characteristic</b>: equal-percentage trim plus falling ΔP often gives a nearly linear installed curve. Check the slope across the operating range.</li></ul>
 <h3>Diagnosis</h3><p>Put the loop in manual. If the oscillation stops, the cause is in the loop: tuning, stiction or interaction. If it continues, it is an external disturbance. Then do small bump tests (0.5 %, 1 %, 2 %) in both directions and look for the minimum move that changes the PV.</p>`
 );
@@ -80,7 +80,7 @@ art(
   `${D.loop}
 <div class="eq">Ideal (ISA): OP = Kc [ e + (1/Ti)∫e dt + Td·de/dt ]<br>Series (interacting): Kc′(1 + 1/(Ti′s))(1 + Td′s)<br>Parallel: Kp·e + Ki∫e + Kd·de/dt</div>
 <table><tr><th>Convert</th><th>Formula</th></tr><tr><td>PB → gain</td><td>Kc = 100/PB</td></tr><tr><td>repeats/min → Ti</td><td>Ti = 1/(rpm) min</td></tr><tr><td>Series → ideal</td><td>Kc = Kc′(1+Td′/Ti′), Ti = Ti′+Td′, Td = Ti′Td′/(Ti′+Td′)</td></tr><tr><td>Parallel → ideal</td><td>Kc = Kp, Ti = Kp/Ki, Td = Kd/Kp</td></tr></table>
-<h3>Practical features</h3><ul><li><b>Derivative on PV</b>: avoids a kick on setpoint changes. Always filter it (α ≈ 0.1).</li><li><b>Proportional on PV (I-only on SP)</b>: gives smooth setpoint response. Common in Honeywell (Equation B/C) and Yokogawa (I-PD).</li><li><b>Anti-windup</b>: conditional integration, back-calculation or external reset.</li><li><b>Bumpless transfer</b>: PV tracking in manual and SP tracking on mode change.</li><li><b>Action</b>: reverse-acting if the process gain is positive. Getting this wrong makes the loop run away.</li></ul>`
+<h3>Practical features</h3><ul><li><b>Derivative on PV</b>: avoids a kick on setpoint changes. Always filter it (α ≈ 0.1).</li><li><b>Proportional on PV (I-only on SP)</b>: gives smooth setpoint response. Honeywell calls this Equation C and Yokogawa calls it I-PD. Honeywell Equation B keeps P and I on error and puts only D on the PV; Equation A puts all three on error.</li><li><b>Anti-windup</b>: conditional integration, back-calculation or external reset.</li><li><b>Bumpless transfer</b>: PV tracking in manual and SP tracking on mode change.</li><li><b>Action</b>: reverse-acting if the process gain is positive. Getting this wrong makes the loop run away.</li></ul>`
 );
 
 art(

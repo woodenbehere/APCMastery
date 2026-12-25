@@ -47,11 +47,7 @@ for (const width of [344, 390, 884])
     const tag = `${width}-${scheme}`;
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
     await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-    /* the app's light theme is chosen in Settings, not by the phone: start the light runs with it chosen */
-    if (scheme === 'light')
-      await ctx.addInitScript(() => {
-        if (!localStorage.getItem('apc-mastery.v1')) localStorage.setItem('apc-mastery.v1', JSON.stringify({ settings: { theme: 'light' } }));
-      });
+    /* new users get the System theme, so the phone's colour scheme picks light or dark */
     const pg = await ctx.newPage();
     pg.on('pageerror', e => problems.push(`${tag}: ${e.message}`));
     pg.on('console', m => {

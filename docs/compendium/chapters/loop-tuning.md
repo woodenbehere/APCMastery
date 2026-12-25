@@ -34,7 +34,7 @@ The rule list ([[tuning-rules]]) is computed from the process as entered: second
 
 ## Valve stiction
 
-With S > 0 the valve stays put until the output has moved more than S from it, then jumps to within S − J. In a loop with integral action this gives a **limit cycle**: the integral ramps the output (a triangle wave) until the valve breaks free and the PV jumps (a square wave). The app's model is a simplification of Choudhury's (see the review list), but the signature is the familiar one.
+The valve is Choudhury, Thornhill & Shah's two-parameter model ([[StickyValve]]). `S` is the deadband plus stickband and `J` the slip jump. Once stuck, the valve stays put until the output has moved more than `S` back the other way (or `J` further the same way); then it slips, lands `(S − J)/2` behind the output, and follows it smoothly until the output stops or reverses. In a loop with integral action this gives a **limit cycle**: the integral ramps the output (a triangle wave) until the valve breaks free and the PV jumps (a square wave).
 
 ```try
 id: stiction
@@ -42,7 +42,7 @@ title: Valve stiction makes a limit cycle
 kind: logic
 pull: SIM.runLoop, Lag, Delay, PID
 inputs: No stiction = 0 | S 1 % = 1 | S 3 % = 3
-ideas: Set J equal to S (pure deadband with no slip): the cycle changes shape | Halve Kc: the cycle gets slower but doesn't go away (tuning can't fix a sticky valve) | Try the flow preset (SIM.loopPresets.flow), where stiction hurts most
+ideas: Change J to 0 in the code (pure deadband, no slip): on this self-regulating loop the cycle dies out, because a deadband alone needs an integrating process to cycle | Halve Kc: the cycle gets slower but doesn't go away (tuning can't fix a sticky valve) | Try the flow preset (SIM.loopPresets.flow), where stiction hurts most
 ---
 const P = SIM.loopPresets.pressure;
 const r = SIM.runLoop({ proc: P, pid: { Kc: 1.7, Ti: 13, Td: 0 }, T: 300, sp: 8, load: 0, noise: 0, stiction: { S: input, J: input / 2 } });

@@ -33,7 +33,7 @@ const ACH = [
   { id: 'loop10', icon: '🎛️', name: 'Loop Tuner', desc: 'Run 10 Loop Tuning simulations.' },
   { id: 'robust', icon: '🛡️', name: 'Robust by Design', desc: 'Tune a loop with Ms ≤ 1.4 and no overshoot > 5 %.' },
   { id: 'arc_all', icon: '🧩', name: 'ARC Collector', desc: 'Run every ARC scenario.' },
-  { id: 'sysid80', icon: '🔬', name: 'Identifier', desc: 'Get > 90 % fit in System ID.' },
+  { id: 'sysid90', icon: '🔬', name: 'Identifier', desc: 'Get > 90 % fit in System ID.' },
   { id: 'mpc_run', icon: '🧠', name: 'Predictive Mind', desc: 'Run MPC Studio for 200 executions.' },
   { id: 'lp_opt', icon: '📐', name: 'Vertex Hunter', desc: 'Solve an LP in the optimizer.' },
   { id: 'cards50', icon: '🃏', name: 'Card Shark', desc: 'Review 50 flashcards.' },

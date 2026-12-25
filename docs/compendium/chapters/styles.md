@@ -7,7 +7,7 @@ The stylesheet is plain CSS in eight parts ([[css]]), joined in number order by 
 
 ## Two themes
 
-The default is a **dark control-room** theme: deep navy backgrounds (`--bg #0b1120`, panels `#111a2e`), light slate text and a cyan accent. **Light** is a soft grey-blue page with white panels. Both are sets of CSS custom properties: `:root` for dark and `:root.light` for light ([[src/css/0010-theme-and-colours.css]]). [[applyTheme]] adds the `light` class when chosen in Settings. The phone's own light/dark setting isn't followed (review list).
+The **dark control-room** theme: deep navy backgrounds (`--bg #0b1120`, panels `#111a2e`), light slate text and a cyan accent. **Light** is a soft grey-blue page with white panels. Both are sets of CSS custom properties: `:root` for dark and `:root.light` for light ([[src/css/0010-theme-and-colours.css]]). [[applyTheme]] adds the `light` class. A third choice, **Follow the phone** (the default for new users), takes light or dark from the phone's own setting, and follows it when it changes.
 
 !shot 390-light-15-home-used | The light theme (Home with sample history)
 

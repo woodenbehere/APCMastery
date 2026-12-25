@@ -19,7 +19,7 @@ function achState() {
     loop10: st.loopRuns >= 10,
     robust: !!st.robust,
     arc_all: ['cascade', 'ff', 'smith', 'override', 'ratio', 'split'].every(k => st.arc[k]),
-    sysid80: st.bestFit >= 90,
+    sysid90: st.bestFit >= 90,
     mpc_run: st.mpcSteps >= 200,
     lp_opt: st.lp >= 1,
     cards50: S.cardReviews >= 50,

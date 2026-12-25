@@ -12,7 +12,7 @@ The screen for [[SIM.runLoop]] and [[SIM.robustness]]. [[loop-tuning]] walks thr
 **Choosing a preset.** Switching to a new preset loads its process and test, and starts the controller at the preset's **SIMC** tuning, so the first run already behaves well.
 
 @@ labLoop / view.innerHTML =
-**The page**: a tab per preset; the process inputs (type, K or K′, two lags, deadtime, simulated time, SP and load steps, noise, PV filter, stiction S and J, an open-loop test box); the controller inputs (Kc, Ti, Td, with the time unit shown); the tuning rules; metric tiles; the PV/SP and OP charts; the Nyquist plot; the robustness panel; and "What to try".
+**The page**: a tab per preset; the process inputs (type, K or K′, two lags, deadtime, simulated time, SP and load steps, noise, PV filter, stiction S and J, an open-loop test box); the controller inputs (Kc, Ti, Td, with the time unit shown); the tuning rules with the **λ factor** (× τ, or × 3θ for an integrating process; the tooltip says so); metric tiles; the PV/SP and OP charts; the Nyquist plot; the robustness panel; and "What to try".
 
 @@ labLoop / const rules = () =>
 **The rule list** is recomputed whenever the process or λ/τ changes. It shows the FOPDT approximation the rules are working from ([[SIM.approx]]) and every rule's Kc, Ti and Td. It starts on SIMC.

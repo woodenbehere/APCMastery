@@ -15,7 +15,7 @@ The **18 achievements**: an id, an icon, a name and what earns it. What earns ea
 | Labs | Loop Tuner (10 runs), Robust by Design (Ms ≤ 1.4, overshoot ≤ 5 %), ARC Collector, Identifier (> 90 % fit), Predictive Mind (200 MPC executions), Vertex Hunter |
 | Habits | Card Shark (50 reviews), Reflective Engineer (10 journal entries), Well Read (10 resources) |
 
-The data list describes Identifier as "> 90 % fit", but its id is `sysid80`, a leftover from an earlier 80 % target. Harmless, but confusing when reading the code.
+Identifier's id is `sysid90`, matching its > 90 % target. It was `sysid80` in versions before 4; [[migrate]] moves an old award across to the new id.
 
 @@ D
 The module's export object: everything the app needs, under one name.

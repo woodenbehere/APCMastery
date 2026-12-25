@@ -14,7 +14,7 @@ These guides go with the scenarios in ARC Studio ([[arc-studio]]); several reuse
 **Override and selector control.** Why the unselected controller winds up, and external reset feedback as the cure.
 
 @@ "  'split',"
-**Split range and valve-position control.** Gain matching, deadband at the split, and mid-ranging control.
+**Split range and valve-position control.** Gain matching, deadband at the split (sluggish recovery whenever the output crosses it, and hunting only when valve stiction or backlash is added), and mid-ranging control.
 
 @@ "  'smith',"
 **The Smith predictor.** What it removes, its sensitivity to deadtime error, and why MPC handles deadtime naturally.

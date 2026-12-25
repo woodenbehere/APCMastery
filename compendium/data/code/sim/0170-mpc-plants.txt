@@ -162,13 +162,12 @@ class Plant {
     this.y = new Array(this.ny).fill(0);
     this.r = SIM.rng(mis.seed || 11);
     this.noise = mis.noise || 0;
-    this.ud = new Array(this.ny).fill(0);
   }
   // u, d are deviations; returns measured deviations at current time, then advances one sample
   measure() {
-    return this.y.map((v, i) => v + this.ud[i] + this.noise * SIM.gauss(this.r));
+    return this.y.map(v => v + this.noise * SIM.gauss(this.r));
   }
-  advance(u, d, unmeasStep) {
+  advance(u, d) {
     for (let i = 0; i < this.ny; i++) {
       let s = 0;
       for (let j = 0; j < this.nu; j++) {

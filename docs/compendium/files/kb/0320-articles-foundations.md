@@ -26,10 +26,10 @@ Adds a guide: `A[id] = { id, title, dom, body }`.
 **Measurements, noise and filtering.** A table of measurement types and their dynamics, and why a PV filter acts like extra deadtime.
 
 @@ "  'valve',"
-**Valves and stiction.** Deadband, stiction (S and J), resolution, installed characteristics, and a diagnosis procedure. It opens by attributing "about 30 % of loops oscillate" to Desborough & Miller. That figure is more usually credited to Ender (1993) or Bialkowski (1993), and it is listed on the review list.
+**Valves and stiction.** Deadband, stiction (S and J), resolution, installed characteristics, and a diagnosis procedure. It opens with the audit figures: about 30 % of loops oscillating (Ender 1993, Bialkowski 1993), with valves a leading cause, and Desborough & Miller's 2002 survey of 26,000 controllers, which found only about a third performing acceptably. The stiction section describes the same two-parameter model the Loop Tuning simulator uses.
 
 @@ "  'pid',"
-**The PID algorithm.** Ideal, series and parallel forms, a conversion table (PB, repeats/min, series → ideal, parallel → ideal), and practical features. One claim needs correcting: it lists Honeywell "Equation B/C" as proportional-on-PV. Only Equation C puts proportional (and derivative) on the PV; Equation B puts only derivative on the PV (review list).
+**The PID algorithm.** Ideal, series and parallel forms, a conversion table (PB, repeats/min, series → ideal, parallel → ideal), and practical features. It names the vendor forms correctly: Honeywell Equation C (Yokogawa I-PD) puts P and D on the PV, Equation B puts only D on the PV, and Equation A puts all three on the error.
 
 @@ "  'tune',"
 **Lambda, IMC and SIMC tuning.** A rule table matching [[0120-tuning-rules.js]], and how to choose λ or τc, including the cascade speed ratio.

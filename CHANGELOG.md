@@ -1,5 +1,20 @@
 # Changelog
 
+## v4 — the review list, fixed
+
+All 20 items the compendium's review found:
+- **Control theory**: Honeywell Equation B/C and the loop-audit figures (Ender, Bialkowski; Desborough & Miller) corrected in the guides.
+- **Stiction** is now Choudhury, Thornhill & Shah's two-parameter model (stuck and moving states, `(S − J)/2` offset). Loop Tuning still shows the limit cycle.
+- **Split range**: the texts now describe what a gap does (slower recovery; hunting only with stiction or backlash).
+- **LNG LP preset**: new illustrative gains, so the active constraint moves feed rate → MR power → C3 power as the ambient warms, as the note says.
+- **Restoring a backup asks first**, and older backups are migrated.
+- **Follow the phone**: a new theme (default for new users) that takes light or dark from the phone and follows it.
+- The service worker no longer deletes the compendium's cache; chart legends use the panel colour; radar labels stay on screen at 344 px.
+- Tuning: IMC-PID filter floored at 0.8θ; the half rule orders the lags; the λ factor's label says it multiplies 3θ for integrating processes.
+- Ratio error is now truly % of target; the PI benchmark has the MPC's move limit.
+- The .ics export folds long lines; flashcards have fixed ids; the LP saves once per visit; dead code removed; Identifier's id is `sysid90` (migrated).
+- Compendium tool fixes carried back to Rose Garden of Mary.
+
 ## v3 — the Code Compendium
 
 - **The Code Compendium** at `compendium/`, with the CC seal on its icon:

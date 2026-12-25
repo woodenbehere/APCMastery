@@ -14,7 +14,7 @@ summary: The chart behind every trend in the app — axes, grid, limit lines, th
 | `height`, `legend` | size, and `false` hides the legend |
 
 @@ ^
-**Layout.** It sets up the canvas with [[prep]] and reads the theme colours. The margins leave room for tick labels (48 px on the left) and the optional title and x label.
+**Layout.** It sets up the canvas with [[prep]] and reads the theme colours, including `panel` for the legend box. The margins leave room for tick labels (48 px on the left) and the optional title and x label.
 
 @@ "  let xmin = o.xMin ?? Infinity,"
 **Axis ranges.** The x and y ranges come from every finite data point. Horizontal lines count towards the y range unless they are marked `noScale`: MPC Studio sets that for a high limit far above the data, so one distant line doesn't squash the trend. Fixed ends override, a flat range is widened by ±1, and the y range gets 8 % padding before being rounded to nice ticks ([[nice]]).
@@ -32,4 +32,4 @@ summary: The chart behind every trend in the app — axes, grid, limit lines, th
 **Series.** If a series has more than about two points per pixel it is thinned by striding (Loop Tuning runs can have 6,000 points). A `null` lifts the pen, leaving a gap. `step: true` draws a staircase, as for MV moves and setpoint changes. `alpha` fades a series, used for the grey "previous run" trace.
 
 @@ "  if (o.legend !== false) {"
-**The legend**, at the top left of the plot: a short line sample in each series' colour and dash, on a dark translucent box. It wraps onto more rows on narrow screens.
+**The legend**, at the top left of the plot: a short line sample in each series' colour and dash, on a box in the theme's panel colour, so it reads in light and dark. It wraps onto more rows on narrow screens.

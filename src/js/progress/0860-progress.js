@@ -1,7 +1,6 @@
 /* Progress: skills radar, hours by domain, journal, achievements and backup */
 /* ---------- PROGRESS ---------- */
 function vProgress() {
-  const st = achState();
   const hrs = DOMAINS.map(d => {
     let m = 0;
     Object.entries(S.mins).forEach(([k, v]) => {
@@ -74,7 +73,18 @@ function vProgress() {
     f.text().then(t => {
       try {
         const o = JSON.parse(t);
+        if (!o || typeof o !== 'object' || !o.settings) throw new Error('not a backup');
+        const days = Object.keys(o.done || {}).length;
+        if (
+          !confirm(
+            `Replace ALL current progress with this backup (${days} study days, ${(o.journal || []).length} journal entries)? This can't be undone.`
+          )
+        ) {
+          e.target.value = '';
+          return;
+        }
         S = Object.assign(defaults(), o);
+        migrate();
         save();
         toast('Backup restored');
         vProgress();

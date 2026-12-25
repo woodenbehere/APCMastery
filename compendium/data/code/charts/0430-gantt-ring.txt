@@ -43,7 +43,7 @@ C.gantt = function (cv, weeks, phases, domains, curWeek, done, o = {}) {
     ctx.setLineDash([]);
     ctx.fillStyle = fg;
     ctx.textAlign = 'center';
-    ctx.fillText('you', x, h - 1 < T ? T : T - 1 + 0);
+    ctx.fillText('you', x, T - 1); // just above the first row
   }
   return { L, cw, T, rh };
 };

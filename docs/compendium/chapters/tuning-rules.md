@@ -48,4 +48,4 @@ print('Ms ≤ 1.6 is robust; around 2 is the aggressive limit.');
 | Level, averaging | Lambda for integrating processes, with the arrest time from the allowed level swing |
 | Cascade outer loop | 3–5× slower than the inner loop |
 
-The formulas were checked against Skogestad (2003), Rivera et al. (1986) and Åström & Hägglund (2006). Two code points are on the review list: the IMC-PID filter can be as small as θ/4 (Rivera advises at least about 0.8θ), and the half rule assumes τ1 ≥ τ2 without checking.
+The formulas were checked against Skogestad (2003), Rivera et al. (1986) and Åström & Hägglund (2006). The IMC-PID filter is floored at 0.8θ, as Rivera advises, and the half rule swaps the lags if the smaller one was entered first.

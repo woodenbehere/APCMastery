@@ -19,7 +19,7 @@ class MultiPI {
       const ep = this.ePrev[i] === null ? e : this.ePrev[i];
       this.ePrev[i] = e;
       let d = this.tun[i].Kc * (e - ep + (this.def.dt / this.tun[i].Ti) * e);
-      d = clamp(d, Math.max(-mv.rate * 3, mv.lo - u[i]), Math.min(mv.rate * 3, mv.hi - u[i]));
+      d = clamp(d, Math.max(-mv.rate, mv.lo - u[i]), Math.min(mv.rate, mv.hi - u[i])); // the same move limit as the MPC
       du.push(d);
     }
     return { du };

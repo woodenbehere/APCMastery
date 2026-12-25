@@ -17,6 +17,13 @@ Five presets, each a process plus a test. All PV and OP values are in % of span,
 
 `T` is the simulated time. `sp` and `load` are the step sizes in %, and `noise` is the measurement noise σ. These are illustrative values, not taken from a particular plant.
 
+@@ StickyValve
+**The sticky valve**: the two-parameter data-driven stiction model of Choudhury, Thornhill & Shah (2005). `S` is the deadband plus stickband and `J` the slip jump, both in % of span (`J` is capped at `S`). The valve is in one of two states:
+- **Stuck.** It sticks whenever the controller output stops or reverses, remembering the output `us` at that moment and the direction it had been moving. It stays put until the output has moved away from `us` by more than `J` in the same direction (the static friction was already overcome that way) or by more than `S` in the opposite direction.
+- **Moving.** When it breaks free it slips to `u − d·(S − J)/2`, then follows the output smoothly, lagging it by `(S − J)/2`, for as long as the output keeps moving the same way.
+
+With `S = 0` the valve follows the output exactly. In a PI loop this gives the textbook signature: a triangular OP ramping between slips, a square-ish PV and a steady limit cycle. `SIM.StickyValve` exposes the class so a live example can drive it.
+
 @@ "SIM.runLoop = function (c) {"
 **Time step.** `dt` is a tenth of the smallest lag or deadtime, kept between `T/6000` and `T/600`. That gives at most 6,000 steps, so the run feels instant, and at least 600 points, so the trend is smooth.
 
@@ -29,7 +36,7 @@ Five presets, each a process plus a test. All PV and OP values are in % of span,
 1. The setpoint steps by `sp` at 5 % of the run. A load of `load` % is added **at the process input** from half-way: a disturbance that enters with the same dynamics as the valve.
 2. The measured PV is the true PV plus noise, then filtered if a filter is set.
 3. The controller computes its output. In **open-loop test** mode the output simply steps by the SP step size instead, for a manual bump test.
-4. **Valve stiction**: the valve stays put until the output has moved more than `S` from it, then jumps to within `S − J` of the output. With `S = 0` the valve follows exactly. This is a simplified two-parameter model in the spirit of Choudhury et al. It isn't their exact data-driven model, which slips to within `(S − J)/2` and then moves smoothly (see the review list). It does produce the familiar signature: a ramping OP, a square-ish PV and a steady limit cycle.
+4. **The valve**: the output goes through the [[StickyValve]] (`vlv`), which starts stuck at 50 %. With `S = 0` it passes the output straight through.
 5. Everything is recorded, and the process is advanced one sample.
 
 @@ "  // metrics"

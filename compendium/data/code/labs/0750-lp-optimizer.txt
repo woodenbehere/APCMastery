@@ -21,12 +21,12 @@ const LPP = {
       { n: 'MR circulation', u: '% design', nom: 100, lo: 85, hi: 108, c: 0.15 },
     ],
     cv: [
-      { n: 'C3 compressor power', u: '% max', nom: 92, lo: 0, hi: 100, g: [0.7, 0.25], gd: 0.8 },
-      { n: 'MR compressor power', u: '% max', nom: 90, lo: 0, hi: 100, g: [0.45, 0.75], gd: 0.5 },
+      { n: 'C3 compressor power', u: '% max', nom: 92, lo: 0, hi: 100, g: [0.7, 0.25], gd: 1.0 },
+      { n: 'MR compressor power', u: '% max', nom: 99, lo: 0, hi: 100, g: [0.5, 0.7], gd: 0.1 },
       { n: 'LNG rundown temp', u: '°C', nom: -160, lo: -165, hi: -158.5, g: [0.12, -0.2], gd: 0.05 },
     ],
     dv: { n: 'Ambient vs design', u: '°C', v: 0, min: -10, max: 15 },
-    note: 'Illustrative gains only. Negative feed cost means “maximise production”. Push the ambient temperature up to see the active constraint move from MR power to C3 power, which is what happens on a hot day.',
+    note: 'Illustrative gains only. Negative feed cost means “maximise production”. Move the ambient slider and watch the active constraint change: on a cold day the feed rate is at its maximum; around design ambient the MR compressor power limits production; on a hot day the propane (C3) compressor power takes over, because precooling gets harder. The rundown temperature is active throughout.',
   },
   boilers: {
     name: 'Boiler load allocation',
@@ -96,6 +96,7 @@ function labLP(key) {
       ),
     };
   }
+  let counted = false;
   function draw() {
     const { cons, r } = solve();
     const cv = $('#lpc');
@@ -186,8 +187,11 @@ function labLP(key) {
         `<h3 style="margin-top:0" class="bad">Infeasible</h3><p>No MV combination satisfies every limit. A real MPC would give up the lowest-ranked CV limits first (soft constraints / priority ranking). Relax a CV limit or change the DV.</p>`;
       return;
     }
-    S.stats.lp++;
-    save();
+    if (!counted) {
+      counted = true; // one solve per visit counts towards Vertex Hunter (not every slider step)
+      S.stats.lp++;
+      save();
+    }
     const act = r.opt.act.map(i => cons[i].label);
     const cvv = L.cv.map(c => c.off + c.g[0] * r.opt.x + c.g[1] * r.opt.y);
     $('#lpr').innerHTML =

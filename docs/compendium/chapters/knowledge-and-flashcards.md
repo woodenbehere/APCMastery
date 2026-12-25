@@ -11,7 +11,7 @@ The **kb** module ([[kb]]) holds 44 topic guides, one or more per curriculum wee
 
 The diagrams ([[0310-diagrams.js]]) are SVG built from six helpers ([[0300-diagram-helpers.js]]): boxes, arrows, lines, summing junctions and labels on a fixed `viewBox`. Their colours come from CSS classes, so they follow the theme. A few (the FOPDT response, the stiction signature, the MPC horizon) compute their curves instead of drawing them freehand.
 
-The guides' control theory was checked while writing this book. Most of it holds up; two statements need correcting (Honeywell's Equation B, and the source of a "30 % of loops oscillate" figure) and are on the review list.
+The guides' control theory was checked while writing this book. Two statements were corrected in version 4: what Honeywell's Equation B puts on the PV, and the source of the "30 % of loops oscillate" figure (Ender and Bialkowski's 1993 audits, not Desborough & Miller).
 
 ## Flashcards
 

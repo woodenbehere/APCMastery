@@ -3,7 +3,8 @@ C.line = function (cv, o) {
   const { ctx, w, h } = prep(cv, o.height);
   const grid = css('--grid', '#253046'),
     text = css('--muted', '#94a3b8'),
-    fg = css('--text', '#e2e8f0');
+    fg = css('--text', '#e2e8f0'),
+    panel = css('--panel', '#111a2e');
   const L = 48,
     R = 12,
     T = o.title ? 26 : 14,
@@ -173,7 +174,7 @@ C.line = function (cv, o) {
         x = L + 4;
         y += 14;
       }
-      ctx.fillStyle = 'rgba(15,23,42,.55)';
+      ctx.fillStyle = panel; // the theme's panel colour, so the legend reads in light and dark
       ctx.fillRect(x - 2, y - 9, tw, 13);
       ctx.strokeStyle = s.color;
       ctx.lineWidth = 2;

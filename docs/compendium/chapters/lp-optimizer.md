@@ -46,7 +46,7 @@ else {
 | LNG (illustrative, made-up gains) | feed rate, MR circulation | C3 and MR compressor power, LNG rundown temperature | maximising production; ambient temperature moves the active constraint |
 | Boilers | two boilers' steam | total = demand, a NOx limit | load the cheaper boiler until something binds |
 
-The LNG preset's note says warming moves the active constraint "from MR power to C3 power". With its gains the move is actually from the feed-rate limit to C3 power (rundown temperature stays active throughout), which is on the review list.
+Slide the LNG preset's ambient temperature from −10 to +15 °C and the active set moves the way it does on a real propane-precooled train: the feed-rate maximum on a cold day, MR compressor power around design ambient, and C3 compressor power on hot days, with the rundown temperature active throughout. The gains are made up, but chosen to show exactly that.
 
 ## Infeasibility
 

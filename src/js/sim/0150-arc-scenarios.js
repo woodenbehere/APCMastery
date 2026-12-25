@@ -15,10 +15,7 @@ SIM.arc.cascade = function (o = {}) {
       l1 = new Lag(60, dt),
       l2 = new Lag(20, dt),
       lagD = new Lag(40, dt);
-    const tic =
-      mode === 'cascade'
-        ? new PID({ Kc: 0.8, Ti: 70, dt, bias: 50, lo: 0, hi: 100 })
-        : new PID({ Kc: 0.8, Ti: 70, dt, bias: 50 });
+    const tic = new PID({ Kc: 0.8, Ti: 70, dt, bias: 50 });
     const fic = new PID({ Kc: 1.0, Ti: 3, dt, bias: 50 });
     const R = { t: [], T: [], SP: [], F: [], Fsp: [], V: [] };
     let F = 50,
@@ -224,7 +221,7 @@ SIM.arc.ratio = function (o = {}) {
       const wTarget = t < 100 ? 60 : t < 300 ? 80 : 60 + 15 * Math.sin((t - 300) / 30);
       const csp = mode === 'ratio' ? ratio * W : 30;
       const v = fic.step(csp, C);
-      const q = lagQ.step(W > 0 ? C / W - ratio : 0);
+      const q = lagQ.step(W > 0 ? (C / W - ratio) / ratio : 0); // ratio error as a fraction of the target ratio
       R.t.push(t);
       R.W.push(W);
       R.C.push(C);

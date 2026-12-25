@@ -21,4 +21,4 @@ Every chart in the app is drawn by a small library in the **charts** module ([[c
 
 **Nice axes.** [[nice]] chooses ticks on 1, 2, 2.5 or 5 × 10ⁿ, and [[fmt]] keeps labels short.
 
-The line chart's legend sits on a dark translucent box. In the light theme that box makes the dark legend text hard to read (see the review list).
+The line chart's legend sits on a box in the theme's panel colour, so it reads in either theme.

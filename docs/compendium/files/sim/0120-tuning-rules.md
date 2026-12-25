@@ -5,7 +5,7 @@ summary: Half-rule model reduction, and the Lambda, SIMC, IMC-PID, AMIGO, Ziegle
 Ten PID tuning rules in one function, plus the model reduction that feeds them. Every rule takes a first-order-plus-deadtime (FOPDT) model `K·e^(−θs)/(τs+1)`, or an integrating-plus-deadtime model `K′·e^(−θs)/s`, and returns `Kc`, `Ti` and `Td` for the ISA ideal PID in [[0110-pid-controller.js]]. [[tuning-rules]] compares them, with a live table that includes each rule's robustness.
 
 @@ ^
-**Skogestad's half rule.** A second-order process `K·e^(−θs)/((τ1·s+1)(τ2·s+1))` is reduced to FOPDT by giving half of the smaller lag to the time constant and half to the deadtime: `τ = τ1 + τ2/2`, `θ = θ + τ2/2`. The rule assumes `τ1 ≥ τ2`; the function doesn't swap them if they are entered the other way round (see the review list).
+**Skogestad's half rule.** A second-order process `K·e^(−θs)/((τ1·s+1)(τ2·s+1))` is reduced to FOPDT by giving half of the smaller lag to the time constant and half to the deadtime: `τ = τ1 + τ2/2`, `θ = θ + τ2/2`. The rule needs `τ1 ≥ τ2`, so the function swaps the two lags first if the smaller one was entered as τ1.
 
 @@ "SIM.approx = function (p) {"
 Turns a Loop Tuning process into the model the rules need:
@@ -13,7 +13,7 @@ Turns a Loop Tuning process into the model the rules need:
 - **Self-regulating** processes go through the half rule.
 
 @@ "SIM.tuning = function (m, opt = {}) {"
-The gain sign is dropped (`K = |K|`): the loop simulator handles controller action separately. `tau` and `theta` are floored at 10⁻⁶ so that no formula divides by zero. `lambdaFactor` (λ/τ) comes from the screen.
+The gain sign is dropped (`K = |K|`): the loop simulator handles controller action separately. `tau` and `theta` are floored at 10⁻⁶ so that no formula divides by zero. `lambdaFactor` (the screen's **λ factor**) comes from the screen.
 
 @@ "if (m.type === 'int') {"
 **Integrating processes** (`K′` in %/s per %):
@@ -25,7 +25,7 @@ The gain sign is dropped (`K = |K|`): the loop simulator handles controller acti
 | SIMC, τc = 3θ (smooth) | 1/(4K′θ) | 16θ |
 | Ziegler–Nichols (reaction curve, slope K′) | 0.9/(K′θ) | 3.33θ |
 
-For an integrating process the λ factor multiplies **3θ**, not τ, even though the screen labels it λ/τ (noted in the review list).
+For an integrating process the λ factor multiplies **3θ**, not τ. The screens say so: the label reads "λ factor (× τ; × 3θ if integrating)".
 
 @@ "const lam = lf * tau;"
 **Self-regulating processes:**
@@ -42,6 +42,6 @@ For an integrating process the λ factor multiplies **3θ**, not τ, even though
 | Cohen–Coon PI | (τ/(Kθ))(0.9 + θ/12τ) | θ(30+3θ/τ)/(9+20θ/τ) | 0 |
 | Cohen–Coon PID | (τ/(Kθ))(4/3 + θ/4τ) | θ(32+6θ/τ)/(13+8θ/τ) | 4θ/(11+2θ/τ) |
 
-λ = λ/τ factor × τ. For IMC-PID the filter is `λ′ = max(λ/2, θ/4)`. That is the code's own choice: Rivera's paper recommends a filter of at least about 0.8θ for PID, so `θ/4` can give aggressive settings on deadtime-dominant loops (see the review list). The Ziegler–Nichols and Cohen–Coon rules aim for quarter-amplitude decay and are labelled "aggressive" for good reason: the Robustness panel shows Ms well above 2 for most processes.
+λ = λ factor × τ. For IMC-PID the filter is `λ′ = max(λ/2, 0.8θ)`: Rivera, Morari & Skogestad recommend a filter of at least about 0.8θ for PID, and the floor keeps the rule from giving aggressive settings on deadtime-dominant loops. The Ziegler–Nichols and Cohen–Coon rules aim for quarter-amplitude decay and are labelled "aggressive" for good reason: the Robustness panel shows Ms well above 2 for most processes.
 
 The formulas were checked against Skogestad (2003), Åström & Hägglund (*Advanced PID Control*, 2006) and the standard textbook statements of the classic rules.

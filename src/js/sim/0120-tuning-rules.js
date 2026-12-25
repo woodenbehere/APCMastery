@@ -1,6 +1,7 @@
 /* Tuning rules: half-rule model reduction and the Lambda, SIMC, IMC, AMIGO, Ziegler–Nichols and Cohen–Coon formulas */
 /* ---------- tuning rules ---------- */
 SIM.halfRule = function (tau1, tau2, theta) {
+  if (tau2 > tau1) [tau1, tau2] = [tau2, tau1]; // the rule splits the smaller lag
   return { tau: tau1 + tau2 / 2, theta: theta + tau2 / 2 };
 };
 SIM.approx = function (p) {
@@ -44,10 +45,10 @@ SIM.tuning = function (m, opt = {}) {
   });
   out.push({
     name: 'IMC-PID (Rivera)',
-    Kc: (tau + th / 2) / (K * (Math.max(lam * 0.5, 0.25 * th) + th / 2)),
+    Kc: (tau + th / 2) / (K * (Math.max(lam * 0.5, 0.8 * th) + th / 2)),
     Ti: tau + th / 2,
     Td: (tau * th) / (2 * tau + th),
-    note: 'λ = max(0.5·λ, 0.25θ)',
+    note: 'filter = max(0.5·λ, 0.8θ)',
   });
   out.push({
     name: 'AMIGO PI',

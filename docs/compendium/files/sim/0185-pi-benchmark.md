@@ -9,7 +9,7 @@ What a good regulatory engineer would do without MPC: pair CV *i* with MV *i* an
 
 **Velocity form.** Each execution computes a move, not a position: `Δu = Kc·[(e − e_prev) + dt/Ti·e]`. Clipping the move at a limit doesn't wind anything up, because there is no integral state to grow.
 
-**Limits.** Moves are clipped to the MV limits and to **three times** the MPC's maximum move. That is a deliberate head start that makes the comparison a little kinder to PI than strictly fair (noted in the review list).
+**Limits.** Moves are clipped to the MV limits and to the same maximum move per execution (`mv.rate`) that the MPC has, so neither side gets a head start.
 
 Each loop ignores the others. On Wood–Berry (RGA λ11 ≈ 2) a step in one setpoint upsets the other CV, and the two loops fight. That interaction is exactly what MPC handles through its full model matrix.
 

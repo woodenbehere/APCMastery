@@ -11,7 +11,7 @@ summary: Keeps the app working offline, caches the page and icons, and picks up 
 **Install** caches those files and takes over at once (`skipWaiting`).
 
 @@ "self.addEventListener('activate',"
-**Activate** deletes every other cache and takes control of open pages. Every other cache includes the Code Compendium's own cache, which shares the site. After each app update the compendium has to re-cache itself the next time it's opened online (see the review list).
+**Activate** deletes the app's own older caches (names starting `apcmastery-`) and takes control of open pages. Other caches on the same site, such as the Code Compendium's, are left alone, so the compendium still works offline after an app update.
 
 @@ "self.addEventListener('fetch',"
 **Fetch**: requests to other sites and non-GET requests are left alone, and so is anything under `compendium/`, which has its own service worker. For the app's own files it is **cache first, then refresh**: the cached copy is answered at once and, if online, the fresh copy is fetched and stored for next time. A new release is therefore seen on the *second* opening after it's published. Offline, the cached copy is always there.

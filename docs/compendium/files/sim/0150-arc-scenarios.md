@@ -15,7 +15,7 @@ The namespace for the six scenarios.
 - **Cascade:** the same TIC sets the FIC setpoint, and a tight FIC (Kc 1.0, Ti 3 s) drives the valve.
 - The SP steps from 400 to 410 °C at t = 60 s.
 
-The fast FIC sees the pressure drop as a flow error within seconds and corrects it before the temperature notices. Only the feed upset, which the inner loop can't see, gets through. The TIC tuning is the same in both cases, so only the structure differs. (The two branches of the `tic` construction are identical, a leftover noted in the review list.)
+The fast FIC sees the pressure drop as a flow error within seconds and corrects it before the temperature notices. Only the feed upset, which the inner loop can't see, gets through. The TIC (one `PID`, built the same way for both runs) has the same tuning in both cases, so only the structure differs.
 
 @@ "SIM.arc.feedforward = function (o = {}) {"
 **Feedforward: exchanger outlet temperature with an inlet-temperature disturbance.**
@@ -49,7 +49,7 @@ The three runs differ only in anti-windup:
 - **External reset feedback (`ext`)**: each controller's integral is a first-order lag (time constant Ti) of the **selected** output, `out = Kc·e + f` with `f ← f + dt/Ti·(valve − f)`. When a controller is in charge this is exactly PI. When it isn't, its output sits just `Kc·e` above the valve, ready to take over the moment its error turns. This is the classic Foxboro-style external reset.
 
 @@ "SIM.arc.ratio = function (o = {}) {"
-**Ratio control.** A "wild" flow W (4 s lag) steps from 60 to 80 at t = 100 s, then oscillates as `60 + 15·sin(...)` after t = 300 s. The controlled flow C (3 s lag, FIC Kc 0.8, Ti 3 s) either holds a fixed SP of 30 or follows `ratio × W`. `Q` is a 25 s lag of `C/W − ratio`, times 100. Note that this is the ratio error in ratio units × 100, not a percentage of the target ratio as the chart title says (see the review list).
+**Ratio control.** A "wild" flow W (4 s lag) steps from 60 to 80 at t = 100 s, then oscillates as `60 + 15·sin(...)` after t = 300 s. The controlled flow C (3 s lag, FIC Kc 0.8, Ti 3 s) either holds a fixed SP of 30 or follows `ratio × W`. `Q` is a 25 s lag of the ratio error as a fraction of the target, `(C/W − ratio)/ratio`, times 100: the percentage of target the chart title promises. (It is 0 while W is zero, to avoid dividing by it.)
 
 @@ "SIM.arc.splitRange = function (o = {}) {"
 **Split-range pressure control.** One PIC output drives two valves. Below 50 % OP the **vent** (A) opens as the output falls. Above 50 % the **inert-gas** valve (B) opens as it rises. With a gap `g`, neither valve moves inside 50 ± g/2.
@@ -57,4 +57,4 @@ The three runs differ only in anti-windup:
 - The load steps +6 (t = 100 s), then −6 (t = 500 s), then 0 (t = 900 s), forcing the output through the split point.
 - The PIC is Kc 8, Ti 100 s.
 
-The run compares no gap with a gap of `gap` % (default 10). Inside the gap the controller has no effect, so the pressure drifts until the integral has crossed the dead zone. The KPI shows a somewhat larger deviation with the gap. The scenario text promises cycling, but with these loads the effect is a slower recovery rather than a sustained limit cycle (see the review list).
+The run compares no gap with a gap of `gap` % (default 10). Inside the gap the controller has no effect, so the pressure drifts until the integral has crossed the dead zone. The KPI shows a somewhat larger deviation with the gap. That matches what the scenario text says: a gap makes recovery slower, rather than causing a sustained limit cycle. A pure dead zone in a PI loop on an integrating process doesn't cycle on its own; it takes stiction or backlash in the valves as well.

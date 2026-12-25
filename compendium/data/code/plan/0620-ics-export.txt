@@ -5,6 +5,25 @@ function exportICS() {
   const dur = S.settings.minutes || 45;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  /* RFC 5545: lines longer than 75 bytes are folded with CRLF + space, never splitting a character */
+  const enc = new TextEncoder();
+  const fold = line => {
+    const out = [];
+    let cur = '',
+      bytes = 0;
+    for (const ch of line) {
+      const b = enc.encode(ch).length;
+      if (bytes + b > (out.length ? 74 : 75)) {
+        out.push(cur);
+        cur = '';
+        bytes = 0;
+      }
+      cur += ch;
+      bytes += b;
+    }
+    out.push(cur);
+    return out.join('\r\n ');
+  };
   for (let i = 0; i < 364; i++) {
     const d = addDays(parseKey(S.settings.start), i),
       k = keyOf(d),
@@ -31,7 +50,7 @@ function exportICS() {
     );
   }
   lines.push('END:VCALENDAR');
-  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+  const blob = new Blob([lines.map(fold).join('\r\n')], { type: 'text/calendar' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'APC-Mastery-plan.ics';

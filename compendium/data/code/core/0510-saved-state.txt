@@ -2,7 +2,7 @@
 /* ---------- state ---------- */
 const KEY = 'apc-mastery.v1';
 const defaults = () => ({
-  settings: { name: 'JD', start: nextMonday(), minutes: 45, time: '06:00', theme: 'dark' },
+  settings: { name: 'JD', start: nextMonday(), minutes: 45, time: '06:00', theme: 'system' },
   done: {},
   checks: {},
   notes: {},
@@ -23,8 +23,16 @@ try {
   S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}'));
   S.stats = Object.assign(defaults().stats, S.stats);
   S.settings = Object.assign(defaults().settings, S.settings);
+  migrate();
 } catch (e) {
   S = defaults();
+}
+/* older saved data: the Identifier achievement was stored as sysid80 before its id matched its 90 % target */
+function migrate() {
+  if (S.ach && S.ach.sysid80) {
+    S.ach.sysid90 = S.ach.sysid90 || S.ach.sysid80;
+    delete S.ach.sysid80;
+  }
 }
 const save = () => {
   try {
@@ -32,5 +40,16 @@ const save = () => {
   } catch (e) {}
   checkAch();
 };
-const applyTheme = () => document.documentElement.classList.toggle('light', S.settings.theme === 'light');
+/* the theme: Dark, Light, or System (follow the phone's own light/dark setting, the default for new users) */
+const sysLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+const applyTheme = () =>
+  document.documentElement.classList.toggle(
+    'light',
+    S.settings.theme === 'light' || (S.settings.theme === 'system' && !!(sysLight && sysLight.matches))
+  );
 applyTheme();
+if (sysLight && sysLight.addEventListener)
+  sysLight.addEventListener('change', () => {
+    applyTheme();
+    if (redraw) redraw(); // charts read the theme's colours when they are drawn
+  });

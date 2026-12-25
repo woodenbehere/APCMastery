@@ -115,9 +115,14 @@ C.radar = function (cv, labels, vals, o = {}) {
   ctx.fillStyle = text;
   labels.forEach((l, i) => {
     const [x, y] = pt(i, max + 0.75);
-    ctx.textAlign = Math.abs(x - cx) < 10 ? 'center' : x > cx ? 'left' : 'right';
+    const align = Math.abs(x - cx) < 10 ? 'center' : x > cx ? 'left' : 'right';
+    const tw = ctx.measureText(l).width;
+    /* keep every label inside the canvas on a narrow (folded) phone */
+    const left = align === 'left' ? x : align === 'right' ? x - tw : x - tw / 2;
+    const shift = Math.max(2 - left, 0) - Math.max(left + tw - (w - 2), 0);
+    ctx.textAlign = align;
     ctx.fillStyle = o.colors ? o.colors[i] : text;
-    ctx.fillText(l, x, y + 4);
+    ctx.fillText(l, x + shift, y + 4);
   });
 };
 

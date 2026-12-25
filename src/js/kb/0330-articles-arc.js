@@ -35,7 +35,7 @@ art(
   'arc',
   `${D.split}
 <p>One controller output drives two or more valves in sequence. Examples are vent and inert gas for pressure, or cooling and heating.</p>
-<ul><li><b>Gain matching</b>: process gain per % OP should be similar on each side, or characterise each range.</li><li><b>Deadband or gap at the split</b>: OP changes do nothing there, so the loop cycles around the split point. Avoid it, or deliberately use a small overlap.</li><li>Alternative: two separate controllers with slightly offset setpoints. This is often cleaner and easier to tune.</li></ul>
+<ul><li><b>Gain matching</b>: process gain per % OP should be similar on each side, or characterise each range.</li><li><b>Deadband or gap at the split</b>: OP changes do nothing there, so recovery is sluggish whenever the output has to cross the split. Combined with valve stiction or backlash, the loop can hunt around the split point. Avoid it, or deliberately use a small overlap.</li><li>Alternative: two separate controllers with slightly offset setpoints. This is often cleaner and easier to tune.</li></ul>
 <h3>Valve-position control (mid-ranging)</h3><p>A slow VPC moves an economic MV (for example compressor speed or a column pressure setpoint) so that a fast control valve stays at an ideal opening (70–85 %). This saves energy while keeping control authority.</p>`
 );
 

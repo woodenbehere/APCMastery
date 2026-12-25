@@ -34,8 +34,7 @@ Two DVs are included: the intermediate reflux duty (treated as **measured**) and
 @@ "class Plant {"
 **The simulated plant:** every element of `G` and `Gd` is a delay followed by a lag, and each CV is the sum over its row.
 - **Mismatch** (applied on Reset): the gains of the diagonal elements are raised and the off-diagonal ones lowered by `gain` %. That deliberately changes the gain *directions* (the worst case for an interacting plant). All deadtimes are stretched by `dead` %.
-- `measure()` adds Gaussian noise. `advance(u, d)` moves every element one sample with the current MV and DV deviations. The plant sees all DVs, measured or not; only the controller is told about the measured ones.
-- `ud` (always zero) and the `unmeasStep` argument are unused leftovers.
+- `measure()` returns each CV plus Gaussian noise. `advance(u, d)` moves every element one sample with the current MV and DV deviations. The plant sees all DVs, measured or not; only the controller is told about the measured ones.
 
 @@ "SIM.Plant = Plant;"
 Exported for MPC Studio's run loop ([[mpcNew]]).

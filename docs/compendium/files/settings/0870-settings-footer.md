@@ -4,7 +4,7 @@ summary: Name, start date, minutes, study time, theme; install help; reset; the 
 shots: 390-dark-14-settings
 ---
 @@ ^
-**Settings**: the name used in the greeting, the program start date (moving it is how to pause or re-sync the plan), minutes per day, the study time for the .ics export, and the theme. Below are install instructions for iPhone, Android and desktop, a Reset button, and the About text, which names the two benchmark models and carries the version (`@@VERSION@@` becomes the number from sw.js at build time).
+**Settings**: the name used in the greeting, the program start date (moving it is how to pause or re-sync the plan), minutes per day, the study time for the .ics export, and the theme: **Follow the phone** (the default, light or dark with the phone's own setting), Control room (dark) or Light. Below are install instructions for iPhone, Android and desktop, a Reset button, and the About text, which names the two benchmark models and carries the version (`@@VERSION@@` becomes the number from sw.js at build time).
 
 @@ vSettings / $('#ssave').onclick
 **Save** applies the settings and the theme at once.

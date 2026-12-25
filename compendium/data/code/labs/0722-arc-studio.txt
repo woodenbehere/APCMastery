@@ -50,7 +50,7 @@ const ARCS = {
     name: 'Split range',
     icon: '✂️',
     title: 'Pressure control with vent and inert-gas valves',
-    desc: 'The PIC output below 50 % opens the vent, and above 50 % opens the inert gas. The load reverses sign, which forces the OP through the split point. A deadband gap at the split causes cycling.',
+    desc: 'The PIC output below 50 % opens the vent, and above 50 % opens the inert gas. The load reverses sign, which forces the OP through the split point. A deadband gap at the split is a dead zone the output must cross before either valve acts, so recovery is slower and the deviation larger.',
     params: [['gap', 'Deadband at split (% OP)', 10]],
     learn: 'split',
   },
@@ -79,7 +79,7 @@ function labArc(sc) {
     C2 = '#22d3ee',
     C3 = '#22c55e',
     SP = getVar('--sp');
-  const iae = (y, sp, t0 = 0, dt = 1) => {
+  const iae = (y, sp, dt = 1) => {
     let s = 0;
     for (let i = 0; i < y.length; i++) s += Math.abs(y[i] - (Array.isArray(sp) ? sp[i] : sp));
     return s * dt;
@@ -102,8 +102,8 @@ function labArc(sc) {
       const a = res.single,
         b = res.cascade;
       kpis([
-        { v: f2(iae(a.T, a.SP, 0, 0.5), 0), l: 'IAE single loop', c: C1 },
-        { v: f2(iae(b.T, b.SP, 0, 0.5), 0), l: 'IAE cascade', c: C2 },
+        { v: f2(iae(a.T, a.SP, 0.5), 0), l: 'IAE single loop', c: C1 },
+        { v: f2(iae(b.T, b.SP, 0.5), 0), l: 'IAE cascade', c: C2 },
         {
           v:
             f2(Math.max(...a.T.slice(900, 2000).map(v => Math.abs(v - 410))), 2) +
